@@ -36,7 +36,7 @@
 | 테마 ID | 채널 컨셉 | 주요 자료 출처 | 기본 비주얼 스타일 |
 |---|---|---|---|
 | `art-history` | 명화의 결정적 순간 | The Met (`v1.1/search`), AIC IIIF (`1600px+`), e뮤지엄 공공누리 1유형 | 풀블리드 앰비언트 블러 배경 + 원화 1.38× 디테일 크롭 + `Noto Serif KR` |
-| `it-deepdive` | 백엔드 아키텍처 해부실 | 로컬 `knowledge.sqlite` (FTS5 + 2글자 LIKE), 로컬 마크다운 | 모던 다크 에디토리얼 카드 + 시안 어절 하이라이트 (`Noto Sans KR`) |
+| `it-deepdive` | 백엔드 아키텍처 해부실 | 로컬 [`knowledge-mcp`](https://github.com/tjdskaqks/knowledge-mcp) (`knowledge.sqlite`, FTS5 + 2글자 LIKE), 로컬 마크다운 | 모던 다크 에디토리얼 카드 + 시안 어절 하이라이트 (`Noto Sans KR`) |
 | `urban-engineering` | 도시 인프라 설계 도감 | Smithsonian CC0, NGA IIIF, 로컬 마크다운 | 모던 에디토리얼 + 데이터 차트/연표 씬 분리 |
 | `story-anime` | 단편 애니메이션 극장 | 로컬 자체 일러스트(`.jpg`/`.png`/`.webp`) | 2.5D 시네마틱 레터박스 + 좌↔우 부드러운 카메라 패닝 + 영화관 자막 |
 
@@ -208,7 +208,9 @@ theme-video-factory/
 
 - **적용한 에이전트 스킬**: `codebase-design` (Deep Module & Seam 설계), `tdd` (Seam 1~7 Red → Green 수직 슬라이스 59개 테스트), `domain-modeling` (`GLOSSARY.md` 도메인 용어 정립)
 - **활용한 MCP 서버**:
-  - `knowledge` MCP: 사전 ADR(ADR-003/004) 및 `HyperFrames`/`Remotion` 최신 릴리스 2단계 조회, 구현·벤치마크·트러블슈팅 노트 4건 영구 기록
-  - `jetbrains-rider` MCP: 솔루션 빌드(`build_solution_start`/`state`) 및 파일·프로젝트 진단(`get_file_problems`, `get_project_problems`)으로 경고 0·오류 0 검증
-  - `mobbin_mobbin` MCP: UI 레퍼런스 조회 시도 (유료 플랜 필요 확인)
+  - **[`knowledge-mcp`](https://github.com/tjdskaqks/knowledge-mcp)** *(자체 구축 ₩0 로컬 지식 MCP 서버 — `.NET 11` + SQLite FTS5 trigram + `sqlite-vec`/로컬 ONNX 하이브리드 검색)*:
+    - 개발 단계에서 사전 의사결정(ADR-003/004)과 `HyperFrames`/`Remotion` 최신 릴리스 변경점을 2단계 요약→본문 조회로 참조하고, 구현·벤치마크·트러블슈팅 노트 4건을 영구 기록했습니다.
+    - 런타임에서도 `it-deepdive` 테마의 `knowledge-sqlite` 어댑터가 `knowledge.sqlite`를 읽기 전용으로 직접 조회해 영상 대본의 1차 근거 자료로 활용합니다.
+  - **`jetbrains-rider` MCP**: 솔루션 빌드(`build_solution_start`/`state`) 및 파일·프로젝트 진단(`get_file_problems`, `get_project_problems`)으로 경고 0·오류 0 검증
+  - **`mobbin_mobbin` MCP**: UI 레퍼런스 조회 시도 (유료 플랜 필요 확인)
 
