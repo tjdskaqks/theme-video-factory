@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}}</title>
+  <style>
+    body { margin: 0; background: #101218; color: #f4f1ea; font-family: "Pretendard", sans-serif; overflow: hidden; }
+    .stage { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .caption { position: absolute; bottom: 56px; left: 64px; right: 64px; background: rgba(16, 18, 24, 0.88); padding: 20px 28px; border-left: 4px solid #d4a373; }
+    .attribution { position: absolute; top: 24px; right: 32px; font-size: 14px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-engine="hyperframes" data-theme="art-history">
+    <div class="content">{{body}}</div>
+    <div class="caption">{{caption}}</div>
+    <div class="attribution">{{attribution}}</div>
+  </div>
+  <script>
+    window.__HF_TIMELINE__ = { engine: "gsap", deterministic: true, durationSec: {{durationSec}} };
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}}</title>
+  <style>
+    body { margin: 0; background: #0b1020; color: #e2e8f0; font-family: "JetBrains Mono", monospace; overflow: hidden; }
+    .stage { position: relative; width: 100vw; height: 100vh; padding: 48px; box-sizing: border-box; }
+    .code-card { background: #131c31; border: 1px solid #334155; border-radius: 12px; padding: 28px; }
+    .caption { position: absolute; bottom: 48px; left: 48px; right: 48px; font-family: "Pretendard", sans-serif; background: rgba(11, 16, 32, 0.92); padding: 18px 24px; border-left: 4px solid #38bdf8; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-engine="hyperframes" data-theme="it-deepdive">
+    <div class="code-card">{{body}}</div>
+    <div class="caption">{{caption}}</div>
+    <div class="attribution">{{attribution}}</div>
+  </div>
+  <script>
+    window.__HF_TIMELINE__ = { engine: "gsap", deterministic: true, durationSec: {{durationSec}} };
+  </script>
+</body>
+</html>

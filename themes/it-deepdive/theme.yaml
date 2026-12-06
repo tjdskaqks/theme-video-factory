@@ -1,0 +1,57 @@
+schemaVersion: 1
+id: it-deepdive
+displayName: "백엔드 아키텍처 해부실"
+language: ko-KR
+
+persona:
+  narratorRole: "실무 중심 시니어 시스템 엔지니어"
+  tone: "명쾌하고 직설적인 기술 해설"
+  editorialAngle: "추상화 뒤에 숨겨진 메모리·네트워크·비용 트레이드오프 파헤치기"
+
+sources:
+  - provider: knowledge-sqlite
+    endpoint: "C:/Users/tjdsk/.knowledge-mcp/knowledge.sqlite"
+    defaultQuery: "dotnet11"
+    requiredLicense: owned-original
+  - provider: local-curated-md
+    endpoint: "./assets"
+    defaultQuery: "dotnet"
+    requiredLicense: owned-original
+
+humanReview:
+  requireHookApproval: true
+  requireEditorialCommentary: true
+  minCommentaryChars: 80
+
+outputs:
+  shorts:
+    enabled: true
+    targetDurationSec: 58
+    aspectRatio: "9:16"
+    targetCuts: 5
+  longform:
+    enabled: true
+    targetDurationSec: 600
+    aspectRatio: "16:9"
+    targetCuts: 12
+  blogMarkdown:
+    enabled: true
+
+rendering:
+  primaryEngine: hyperframes
+  chartSceneEngine: remotion
+  templatesDir: "./templates"
+  promptsDir: "./prompts"
+  maxCpuConcurrencyPercent: 45
+  forbiddenCssProperties:
+    - filter:blur
+    - backdrop-filter
+
+audio:
+  ttsProvider: gemini-flash-tts
+  voiceName: "Kore"
+  speakingRate: 1.05
+  wordAligner: faster-whisper-int8
+  batchDiscountEnabled: true
+  fallbackTtsProvider: google-cloud-tts
+  fallbackVoiceName: "ko-KR-Chirp3-HD-Charon"

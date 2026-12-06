@@ -1,0 +1,59 @@
+schemaVersion: 1
+id: art-history
+displayName: "명화의 결정적 순간"
+language: ko-KR
+
+persona:
+  narratorRole: "비판적 시각의 미술사 큐레이터"
+  tone: "차분하고 밀도 있는 스토리텔링"
+  editorialAngle: "화풍 너머의 시대적 모순과 기술·경제적 배경 해부"
+
+sources:
+  - provider: met-open-access
+    endpoint: "https://collectionapi.metmuseum.org/public/collection/v1.1/search"
+    objectEndpoint: "https://collectionapi.metmuseum.org/public/collection/v1/objects"
+    defaultQuery: "impressionism"
+    requiredLicense: cc0
+  - provider: aic-iiif
+    endpoint: "https://api.artic.edu/api/v1"
+    defaultQuery: "monet"
+    requiredLicense: cc0
+  - provider: emuseum-kogl1
+    endpoint: "https://www.emuseum.go.kr/openapi/relic/list"
+    defaultQuery: "청자"
+    requiredLicense: kogl-type-1
+
+humanReview:
+  requireHookApproval: true
+  requireEditorialCommentary: true
+  minCommentaryChars: 80
+
+outputs:
+  shorts:
+    enabled: true
+    targetDurationSec: 58
+    aspectRatio: "9:16"
+    targetCuts: 5
+  longform:
+    enabled: true
+    targetDurationSec: 600
+    aspectRatio: "16:9"
+    targetCuts: 12
+  blogMarkdown:
+    enabled: true
+
+rendering:
+  primaryEngine: hyperframes
+  chartSceneEngine: remotion
+  templatesDir: "./templates"
+  promptsDir: "./prompts"
+  maxCpuConcurrencyPercent: 50
+  forbiddenCssProperties:
+    - filter:blur
+    - backdrop-filter
+
+audio:
+  ttsProvider: google-cloud-tts
+  voiceName: "ko-KR-Chirp3-HD-Aoede"
+  speakingRate: 1.03
+  wordAligner: faster-whisper-int8

@@ -1,0 +1,52 @@
+schemaVersion: 1
+id: story-anime
+displayName: "단편 애니메이션 극장"
+language: ko-KR
+
+persona:
+  narratorRole: "감성적이고 몰입감 있는 단편 애니메이션 스토리텔러"
+  tone: "따뜻하고 영화적인 내레이션"
+  editorialAngle: "작은 캐릭터의 표정과 선택 속에 담긴 관계와 용기의 서사"
+
+sources:
+  - provider: local-curated-md
+    endpoint: "./assets"
+    defaultQuery: ""
+    requiredLicense: owned-original
+
+humanReview:
+  requireHookApproval: true
+  requireEditorialCommentary: true
+  minCommentaryChars: 80
+
+outputs:
+  shorts:
+    enabled: true
+    targetDurationSec: 58
+    aspectRatio: "9:16"
+    targetCuts: 5
+  longform:
+    enabled: true
+    targetDurationSec: 600
+    aspectRatio: "16:9"
+    targetCuts: 12
+  blogMarkdown:
+    enabled: true
+
+rendering:
+  primaryEngine: hyperframes
+  chartSceneEngine: remotion
+  templatesDir: "./templates"
+  promptsDir: "./prompts"
+  maxCpuConcurrencyPercent: 50
+  forbiddenCssProperties:
+    - filter:blur
+    - backdrop-filter
+
+audio:
+  ttsProvider: google-cloud-tts
+  voiceName: "ko-KR-Neural2-A"
+  speakingRate: 0.98
+  wordAligner: faster-whisper-int8
+  fallbackTtsProvider: supertonic3-onnx
+  fallbackVoiceName: "F1"

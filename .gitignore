@@ -1,0 +1,17 @@
+# Local secrets (never commit)
+.env
+.env.local
+*.key
+
+# Build & local runtime outputs
+bin/
+obj/
+demo-out/
+data/
+output/
+workers/.venv/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.vs/
+.idea/

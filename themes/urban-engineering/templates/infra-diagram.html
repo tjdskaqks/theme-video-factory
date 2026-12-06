@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{title}}</title>
+  <style>
+    body { margin: 0; background: #111827; color: #f9fafb; font-family: "Pretendard", sans-serif; overflow: hidden; }
+    .stage { position: relative; width: 100vw; height: 100vh; padding: 48px; box-sizing: border-box; }
+    .blueprint { border: 2px solid #22d3ee; background: #0f172a; padding: 32px; height: 70%; }
+    .caption { position: absolute; bottom: 48px; left: 48px; right: 48px; background: rgba(15, 23, 42, 0.9); padding: 18px 24px; border-left: 4px solid #22d3ee; }
+  </style>
+</head>
+<body>
+  <div class="stage" data-engine="hyperframes" data-theme="urban-engineering">
+    <div class="blueprint">{{body}}</div>
+    <div class="caption">{{caption}}</div>
+    <div class="attribution">{{attribution}}</div>
+  </div>
+  <script>
+    window.__HF_TIMELINE__ = { engine: "gsap", deterministic: true, durationSec: {{durationSec}} };
+  </script>
+</body>
+</html>

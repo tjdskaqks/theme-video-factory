@@ -1,0 +1,58 @@
+schemaVersion: 1
+id: urban-engineering
+displayName: "도시 인프라 설계 도감"
+language: ko-KR
+
+persona:
+  narratorRole: "도시 토목·교통 시스템 분석가"
+  tone: "객관적이면서 현장감 있는 다큐멘터리 톤"
+  editorialAngle: "지도 위의 선 하나가 도시 물류·재난 대응·부동산 지형을 바꾸는 구조 분석"
+
+sources:
+  - provider: smithsonian-cc0
+    endpoint: "https://api.si.edu/openaccess/api/v1.0/search"
+    defaultQuery: "bridge engineering"
+    requiredLicense: cc0
+  - provider: nga-iiif
+    endpoint: "https://api.nga.gov/iiif"
+    defaultQuery: "architecture"
+    requiredLicense: cc0
+  - provider: local-curated-md
+    endpoint: "./assets"
+    defaultQuery: "urban"
+    requiredLicense: owned-original
+
+humanReview:
+  requireHookApproval: true
+  requireEditorialCommentary: true
+  minCommentaryChars: 80
+
+outputs:
+  shorts:
+    enabled: true
+    targetDurationSec: 58
+    aspectRatio: "9:16"
+    targetCuts: 5
+  longform:
+    enabled: true
+    targetDurationSec: 600
+    aspectRatio: "16:9"
+    targetCuts: 12
+  blogMarkdown:
+    enabled: true
+
+rendering:
+  primaryEngine: hyperframes
+  chartSceneEngine: remotion
+  templatesDir: "./templates"
+  promptsDir: "./prompts"
+  maxCpuConcurrencyPercent: 50
+  forbiddenCssProperties:
+    - filter:blur
+    - backdrop-filter
+
+audio:
+  ttsProvider: supertonic3-onnx
+  voiceName: "M1"
+  speakingRate: 1.05
+  wordAligner: faster-whisper-int8
